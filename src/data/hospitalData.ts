@@ -1,0 +1,548 @@
+import {
+  Campus,
+  Doctor,
+  HealthArticle,
+  HealthPackage,
+  PatientStory,
+  Speciality,
+} from '../types/hospital';
+
+export const HERO_IMAGE = '/src/assets/images/hero_amrutha_hospital_1797070592474.jpg';
+
+export const CAMPUSES: Campus[] = [
+  {
+    id: 'bengaluru',
+    city: 'Bengaluru',
+    name: 'Amrutha Flagship Medical City — Bannerghatta Road',
+    address: '154/9, Bannerghatta Main Road, Opposite IIM-B, Bengaluru 560076',
+    emergencyPhone: '080-6621-4488',
+    opdPhone: '080-6621-4400',
+    beds: 480,
+    icuBeds: 145,
+    operatingTheatres: 18,
+    accreditations: 'JCI · NABH · NABL Accredited',
+    highlights: [
+      '24/7 Biplane Cardiac Cath Lab & ECMO Retrieval Unit',
+      'Da Vinci Xi Robotic & Hybrid Neuro-Vascular Suite',
+      'Comprehensive Bone Marrow & Solid Organ Transplant Wing',
+      'Dedicated International Patient Concierge Lounge',
+    ],
+  },
+  {
+    id: 'hyderabad',
+    city: 'Hyderabad',
+    name: 'Amrutha Heart & Oncology Institute — Jubilee Hills',
+    address: 'Road No. 72, Film Nagar, Jubilee Hills, Hyderabad 500033',
+    emergencyPhone: '040-4488-9900',
+    opdPhone: '040-4488-9910',
+    beds: 320,
+    icuBeds: 96,
+    operatingTheatres: 12,
+    accreditations: 'NABH · NABL · Green OT Certified',
+    highlights: [
+      'TrueBeam STx Precision Radiotherapy & PET-CT Wing',
+      'Minimally Invasive Thoracic & Valve Repair Programme',
+      'Level-III Neonatal Intensive Care (NICU) & High-Risk Obstetrics',
+      'Integrated Nuclear Medicine & Molecular Pathology',
+    ],
+  },
+  {
+    id: 'chennai',
+    city: 'Chennai',
+    name: 'Amrutha Multi-Organ Transplant Centre — Adyar',
+    address: '42, Sardar Patel Road, Adyar, Chennai 600020',
+    emergencyPhone: '044-4200-4488',
+    opdPhone: '044-4200-4411',
+    beds: 260,
+    icuBeds: 82,
+    operatingTheatres: 10,
+    accreditations: 'NABH · ISO 9001:2015 Certified',
+    highlights: [
+      'South Asia Referral Hub for Living-Donor Liver & Renal Transplants',
+      'Dedicated Hepatobiliary & Pancreatic Surgical ICU',
+      'Robotic Joint Replacement & Sports Ligament Clinic',
+      '24-Hour Stroke Thrombolysis & Mechanical Thrombectomy Bay',
+    ],
+  },
+  {
+    id: 'mysuru',
+    city: 'Mysuru',
+    name: 'Amrutha Regional Quaternary Campus — Bogadi',
+    address: '118, Outer Ring Road, Bogadi II Stage, Mysuru 570026',
+    emergencyPhone: '0821-254-4488',
+    opdPhone: '0821-254-4400',
+    beds: 180,
+    icuBeds: 54,
+    operatingTheatres: 7,
+    accreditations: 'NABH Entry-Level & NABL Diagnostics',
+    highlights: [
+      'Level-1 Polytrauma & Orthopaedic Emergency Stabilization',
+      'Full-Spectrum Interventional Cardiology & Dialysis Unit',
+      'Regional Oncology Day-Care Chemotherapy Suite',
+      'Preventive Executive Health & Geriatric Memory Clinic',
+    ],
+  },
+];
+
+export const SPECIALITIES: Speciality[] = [
+  {
+    id: 'cardiac-sciences',
+    code: '01',
+    name: 'Amrutha Heart & Vascular Institute',
+    category: 'Cardiac & Vascular',
+    shortDescription:
+      'Adult & paediatric interventional cardiology, TAVR valve replacement, beating-heart CABG, and mechanical circulatory support.',
+    clinicalOverview:
+      'Our Heart & Vascular Institute operates round-the-clock primary angioplasty teams with sub-38-minute door-to-balloon benchmarks, paired with hybrid aortic and congenital heart surgery suites.',
+    image: '/src/assets/images/centre_cardiac_care_1797070593907.jpg',
+    treatments: [
+      'Complex Coronary Angioplasty (CHIP) & IVUS/OCT Imaging',
+      'Transcatheter Aortic Valve Replacement (TAVR / TAVI)',
+      'Minimally Invasive Beating-Heart CABG',
+      'Electrophysiology Mapping & Cryoablation',
+      'Heart Failure, LVAD & Cardiac Transplantation',
+    ],
+    technology: [
+      'Siemens Artis Q Biplane Cath Lab',
+      '3D Electro-Anatomical Cardiac Mapping',
+      'Mobile Veno-Arterial ECMO Support',
+    ],
+    annualProcedures: '14,200+ cardiac interventions annually',
+    leadDoctorId: 'dr-raghavendra-rao',
+  },
+  {
+    id: 'neuro-sciences',
+    code: '02',
+    name: 'Institute of Neurosciences & Spine',
+    category: 'Neuro & Spine',
+    shortDescription:
+      'Awake craniotomy, neuro-vascular coiling, deep brain stimulation for movement disorders, and endoscopic spine decompression.',
+    clinicalOverview:
+      'Combining 3-Tesla intraoperative MRI with stealth neuro-navigation, our multidisciplinary neurology and neurosurgery board treats acute stroke, skull-base tumours, and complex spinal deformities.',
+    image: '/src/assets/images/centre_neuro_robotics_1797070593166.jpg',
+    treatments: [
+      '24/7 Mechanical Thrombectomy for Acute Stroke',
+      'Awake Brain Tumour Mapping & Micro-Neurosurgery',
+      'Deep Brain Stimulation (DBS) for Parkinson’s Disease',
+      'Minimally Invasive Endoscopic Spine Surgery',
+      'Refractory Epilepsy Surgery & Video-EEG Telemetry',
+    ],
+    technology: [
+      'StealthStation S8 Cranial & Spine Navigation',
+      'Zeiss KINEVO 900 Robotic Surgical Microscope',
+      'Biplane Neuro-Angiography Suite',
+    ],
+    annualProcedures: '6,800+ neuro & spine procedures annually',
+    leadDoctorId: 'dr-arishta-sharma',
+  },
+  {
+    id: 'oncology',
+    code: '03',
+    name: 'Amrutha Comprehensive Cancer Centre',
+    category: 'Oncology & Transplants',
+    shortDescription:
+      'Organ-specific surgical oncology, precision image-guided radiotherapy, targeted immunotherapy, and haematopoietic stem cell transplant.',
+    clinicalOverview:
+      'Every oncology case is reviewed by an organ-site tumour board integrating surgical, medical, radiation, and genomic oncology to preserve organ function and minimize recovery time.',
+    treatments: [
+      'Robotic Gastrointestinal, Thoracic & Uro-Oncology Surgery',
+      'TrueBeam STx Stereotactic Radiosurgery (SRS / SBRT)',
+      'Targeted Immunotherapy & Genomic Precision Protocols',
+      'Autologous & Allogeneic Bone Marrow Transplant',
+      'HIPEC for Peritoneal Surface Malignancies',
+    ],
+    technology: [
+      'Varian TrueBeam STx Linear Accelerator',
+      'Da Vinci Xi Multi-Quadrant Robotic System',
+      'Digital PET-CT & Next-Gen Sequencing Lab',
+    ],
+    annualProcedures: '9,400+ cancer treatments & surgeries annually',
+    leadDoctorId: 'dr-sanjay-sharma',
+  },
+  {
+    id: 'orthopaedics-robotics',
+    code: '04',
+    name: 'Robotic Orthopaedics & Joint Replacement',
+    category: 'Orthopaedics & Robotics',
+    shortDescription:
+      'Sub-millimetre robotic knee and hip arthroplasty, arthroscopic sports ligament reconstruction, and complex trauma care.',
+    clinicalOverview:
+      'Designed around rapid-recovery orthopaedic pathways, our surgeons use CT-guided robotic arm assistance to achieve personalised joint alignment, reduced blood loss, and same-day assisted walking.',
+    treatments: [
+      'Robotic Total & Partial Knee Replacement',
+      'Direct Anterior Minimally Invasive Hip Arthroplasty',
+      'ACL, PCL & Rotator Cuff Arthroscopic Reconstruction',
+      'Revision Joint Arthroplasty & Limb Salvage',
+      'Paediatric Deformity & Scoliosis Correction',
+    ],
+    technology: [
+      'Mako SmartRobotics Orthopaedic System',
+      '4K Ultra-HD Arthroscopy Towers',
+      'Dedicated Laminar-Flow Orthopaedic Theatres',
+    ],
+    annualProcedures: '5,100+ joint & trauma surgeries annually',
+    leadDoctorId: 'dr-vikram-menon',
+  },
+  {
+    id: 'gastro-hepatology',
+    code: '05',
+    name: 'Gastroenterology & Hepatobiliary Sciences',
+    category: 'Organ & Critical Care',
+    shortDescription:
+      'Therapeutic ERCP/EUS, bariatric metabolic surgery, living-donor liver transplantation, and inflammatory bowel disease clinics.',
+    clinicalOverview:
+      'From advanced third-space endoscopic procedures (POEM, ESD) to complex hepatic resections and liver transplants, our GI institute delivers integrated medical and surgical care.',
+    treatments: [
+      'Endoscopic Ultrasound (EUS) & SpyGlass Cholangioscopy',
+      'POEM for Achalasia Cardia & ESD for Early GI Cancers',
+      'Living-Donor & Deceased-Donor Liver Transplantation',
+      'Laparoscopic & Robotic Pancreaticoduodenectomy',
+    ],
+    technology: [
+      'Olympus EVIS X1 4K Endoscopy Suite',
+      'FibroScan & High-Resolution Manometry',
+      'CUSA Ultrasonic Liver Dissector',
+    ],
+    annualProcedures: '18,500+ endoscopic & GI surgeries annually',
+    leadDoctorId: 'dr-meera-krishnan',
+  },
+  {
+    id: 'renal-urology',
+    code: '06',
+    name: 'Renal Sciences, Urology & Kidney Transplant',
+    category: 'Organ & Critical Care',
+    shortDescription:
+      'ABO-incompatible renal transplantation, robotic prostatectomy, laser lithotripsy, and nocturnal haemodialysis.',
+    clinicalOverview:
+      'Our nephro-urology team manages acute and chronic kidney disease alongside minimally invasive robotic uro-oncology and high-volume ABO-incompatible kidney transplants.',
+    treatments: [
+      'ABO-Incompatible & Swap Kidney Transplantation',
+      'Robotic Nerve-Sparing Radical Prostatectomy',
+      'RIRS Flexible Laser Stone Surgery',
+      'Online Haemodiafiltration & Home Peritoneal Dialysis',
+    ],
+    technology: [
+      'Holmium & Thulium Fiber Laser Systems',
+      'Fresenius 5008S Cordiax Dialysis Units',
+      'HLA Cross-Match & Transplant Immunology Lab',
+    ],
+    annualProcedures: '420+ kidney transplants & 3,900+ uro-procedures',
+    leadDoctorId: 'dr-karthik-subramanian',
+  },
+];
+
+export const DOCTORS: Doctor[] = [
+  {
+    id: 'dr-raghavendra-rao',
+    name: 'Dr. Raghavendra Rao',
+    initials: 'RR',
+    designation: 'Chairman & Chief Interventional Cardiologist',
+    department: 'Cardiac Sciences',
+    specialityId: 'cardiac-sciences',
+    qualifications: 'MBBS, MD (Med), DM (Cardiology), FACC',
+    experienceYears: 24,
+    campusId: 'bengaluru',
+    campusName: 'Bengaluru — Bannerghatta Road',
+    image: '/src/assets/images/doctor_male_senior_1797070594903.jpg',
+    languages: ['English', 'Kannada', 'Hindi', 'Telugu'],
+    opdSchedule: 'Mon – Sat · 09:30 AM – 04:30 PM',
+    consultationFee: 1200,
+    clinicalFocus: [
+      'Complex Left Main & Bifurcation Angioplasty',
+      'Transcatheter Aortic Valve Replacement (TAVR)',
+      'Intravascular Ultrasound (IVUS) Guided PCI',
+    ],
+    biography:
+      'Dr. Raghavendra Rao has performed over 16,000 coronary interventions and pioneered South India’s high-risk CHIP angioplasty programme at Amrutha Flagship Medical City.',
+    availableSlots: ['09:45 AM', '11:15 AM', '02:30 PM', '04:00 PM'],
+  },
+  {
+    id: 'dr-arishta-sharma',
+    name: 'Dr. Arishta Sharma',
+    initials: 'AS',
+    designation: 'Director — Neurology & Stroke Intervention',
+    department: 'Neurosciences',
+    specialityId: 'neuro-sciences',
+    qualifications: 'MBBS, MD, DM (Neurology), Fellowship in Stroke (Zurich)',
+    experienceYears: 19,
+    campusId: 'bengaluru',
+    campusName: 'Bengaluru — Bannerghatta Road',
+    image: '/src/assets/images/doctor_female_senior_1797070594997.jpg',
+    languages: ['English', 'Hindi', 'Kannada'],
+    opdSchedule: 'Mon – Fri · 10:00 AM – 05:00 PM',
+    consultationFee: 1100,
+    clinicalFocus: [
+      'Hyperacute Stroke Thrombolysis & Thrombectomy',
+      'Deep Brain Stimulation Programming & Movement Disorders',
+      'Refractory Epilepsy & Autoimmune Encephalitis',
+    ],
+    biography:
+      'Trained at University Hospital Zurich, Dr. Arishta Sharma leads Amrutha’s 24-hour Code Stroke rapid-response protocol and specialized movement disorder clinic.',
+    availableSlots: ['10:15 AM', '12:00 PM', '03:15 PM', '04:30 PM'],
+  },
+  {
+    id: 'dr-sanjay-sharma',
+    name: 'Dr. Sanjay Sharma',
+    initials: 'SS',
+    designation: 'Senior Consultant & Chief of Surgical Oncology',
+    department: 'Oncology',
+    specialityId: 'oncology',
+    qualifications: 'MBBS, MS (Gen. Surgery), DNB (Surgical Oncology)',
+    experienceYears: 21,
+    campusId: 'hyderabad',
+    campusName: 'Hyderabad — Jubilee Hills',
+    image: '/src/assets/images/doctor_oncologist_senior_1797070594621.jpg',
+    languages: ['English', 'Hindi', 'Telugu'],
+    opdSchedule: 'Mon – Sat · 10:00 AM – 03:30 PM',
+    consultationFee: 1200,
+    clinicalFocus: [
+      'Robotic Esophageal & Colorectal Cancer Surgery',
+      'Cytoreductive Surgery & HIPEC',
+      'Head, Neck & Organ-Preserving Thoracic Oncology',
+    ],
+    biography:
+      'Dr. Sanjay Sharma chairs the Multidisciplinary Tumour Board at Amrutha Jubilee Hills, specializing in minimally invasive robotic cancer resections with accelerated recovery.',
+    availableSlots: ['10:30 AM', '12:15 PM', '02:00 PM', '03:00 PM'],
+  },
+  {
+    id: 'dr-vikram-menon',
+    name: 'Dr. Vikram Menon',
+    initials: 'VM',
+    designation: 'Lead Consultant — Robotic Joint Replacement',
+    department: 'Orthopaedics & Robotics',
+    specialityId: 'orthopaedics-robotics',
+    qualifications: 'MBBS, MS (Ortho), MCh (Orthopaedics, UK)',
+    experienceYears: 17,
+    campusId: 'chennai',
+    campusName: 'Chennai — Adyar',
+    languages: ['English', 'Tamil', 'Malayalam'],
+    opdSchedule: 'Mon – Sat · 09:00 AM – 02:00 PM',
+    consultationFee: 950,
+    clinicalFocus: [
+      'Mako Robotic Total & Unicompartmental Knee Replacement',
+      'Complex Revision Hip & Knee Arthroplasty',
+      'Multi-Ligament Sports Knee Reconstruction',
+    ],
+    biography:
+      'With over 7,500 joint replacements completed, Dr. Vikram Menon oversees Chennai Adyar’s rapid-mobility arthroplasty unit enabling 24-hour post-operative ambulation.',
+    availableSlots: ['09:30 AM', '11:00 AM', '12:30 PM', '01:30 PM'],
+  },
+  {
+    id: 'dr-meera-krishnan',
+    name: 'Dr. Meera Krishnan',
+    initials: 'MK',
+    designation: 'Senior Consultant — Medical Gastroenterology',
+    department: 'Gastroenterology',
+    specialityId: 'gastro-hepatology',
+    qualifications: 'MBBS, MD, DM (Gastroenterology), FASGE',
+    experienceYears: 15,
+    campusId: 'chennai',
+    campusName: 'Chennai — Adyar',
+    languages: ['English', 'Tamil', 'Hindi'],
+    opdSchedule: 'Tue – Sat · 10:30 AM – 04:30 PM',
+    consultationFee: 1000,
+    clinicalFocus: [
+      'Therapeutic EUS, ERCP & Third-Space Endoscopy',
+      'Chronic Liver Disease & Transplant Hepatology',
+      'Inflammatory Bowel Disease (Crohn’s & Ulcerative Colitis)',
+    ],
+    biography:
+      'Dr. Meera Krishnan directs advanced therapeutic endoscopy at Amrutha Adyar, focusing on scarless endoscopic resection of early gastrointestinal tumours.',
+    availableSlots: ['10:45 AM', '12:30 PM', '02:45 PM', '04:00 PM'],
+  },
+  {
+    id: 'dr-karthik-subramanian',
+    name: 'Dr. Karthik Subramanian',
+    initials: 'KS',
+    designation: 'Head — Renal Transplant & Robotic Urology',
+    department: 'Renal & Urology',
+    specialityId: 'renal-urology',
+    qualifications: 'MBBS, MS, MCh (Urology), DNB',
+    experienceYears: 16,
+    campusId: 'mysuru',
+    campusName: 'Mysuru — Bogadi',
+    languages: ['English', 'Kannada', 'Tamil'],
+    opdSchedule: 'Mon – Sat · 09:30 AM – 03:00 PM',
+    consultationFee: 900,
+    clinicalFocus: [
+      'Living-Donor & ABO-Incompatible Kidney Transplant',
+      'Robotic Partial Nephrectomy & Uro-Oncology',
+      'Retrograde Intrarenal Laser Lithotripsy (RIRS)',
+    ],
+    biography:
+      'Dr. Karthik Subramanian leads renal transplantation and minimally invasive endourology across Mysuru and Bengaluru, having completed more than 480 donor-recipient procedures.',
+    availableSlots: ['09:45 AM', '11:30 AM', '01:15 PM', '02:30 PM'],
+  },
+];
+
+export const HEALTH_PACKAGES: HealthPackage[] = [
+  {
+    id: 'executive-cardiac',
+    name: 'Amrutha Executive Cardiac Screen',
+    audience: 'Adults 35+ · Hypertension, Stress or Family Risk',
+    duration: '3.5 Hours (Same-Day Cardiologist Review)',
+    fastingRequired: true,
+    price: 5499,
+    parametersCount: 58,
+    summary:
+      'Early cardiovascular risk stratification combining coronary calcium scoring, echocardiography, and metabolic lipid profiling.',
+    includedTests: [
+      '2D Echocardiography with Colour Doppler',
+      'Cardiac Treadmill Stress Test (TMT)',
+      '12-Lead Resting ECG & Chest X-Ray PA',
+      'Fasting Lipid Profile, Apo-B & hs-CRP',
+      'HbA1c, Fasting Glucose, Renal & Liver Panels',
+      '1-on-1 Consultation with Senior Cardiologist',
+    ],
+  },
+  {
+    id: 'comprehensive-whole-body',
+    name: 'Comprehensive Master Health Check',
+    audience: 'Annual Preventive Baseline for Men & Women',
+    duration: '4.5 Hours (Dedicated Coordinator)',
+    fastingRequired: true,
+    price: 6999,
+    parametersCount: 74,
+    summary:
+      'Full-system metabolic, hepatic, renal, thyroid, pulmonary, and abdominal ultrasound evaluation with physician counselling.',
+    includedTests: [
+      'Complete Blood Count, ESR & Vitamin D / B12',
+      'Ultrasound Whole Abdomen & Pelvis',
+      'Pulmonary Function Test (Spirometry) & ECG',
+      'Thyroid Profile (TSH, Free T3, Free T4)',
+      'Liver, Renal & Electrolyte Function Panels',
+      'Internal Medicine & Clinical Nutrition Review',
+    ],
+  },
+  {
+    id: 'womens-preventive',
+    name: 'Amrutha Well-Woman Preventive Suite',
+    audience: 'Women 30+ · Hormonal, Bone & Cancer Screening',
+    duration: '3 Hours (All-Female Clinical Staff)',
+    fastingRequired: true,
+    price: 5999,
+    parametersCount: 62,
+    summary:
+      'Targeted preventive screening covering breast imaging, cervical cytology, thyroid balance, iron reserves, and bone mineral density.',
+    includedTests: [
+      'Digital Mammography / Sono-Mammogram',
+      'Liquid-Based Pap Smear & Gynaecologist Consult',
+      'DEXA Bone Mineral Density Scan (Lumbar & Hip)',
+      'Serum Ferritin, Calcium, Vitamin D & Thyroid Panel',
+      'Ultrasound Pelvis & Complete Metabolic Workup',
+      'Breast Health & Menopause Wellness Counselling',
+    ],
+  },
+  {
+    id: 'senior-citizen-care',
+    name: 'Senior Citizen Geriatric Wellness',
+    audience: 'Adults 60+ · Mobility, Memory & Organ Protection',
+    duration: '4 Hours (Priority Lounge Access)',
+    fastingRequired: true,
+    price: 7499,
+    parametersCount: 80,
+    summary:
+      'Comprehensive geriatric evaluation including cardiac echo, bone density, ocular/auditory screening, and medication reconciliation.',
+    includedTests: [
+      '2D Echocardiography & Resting ECG',
+      'DEXA Bone Density & Vitamin B12 / Folate',
+      'PSA (Men) / CA-125 & Ultrasound Screening',
+      'Ophthalmology & Pure-Tone Audiometry Check',
+      'Comprehensive Renal, Hepatic & Electrolyte Panel',
+      'Geriatrician Polypharmacy & Fall-Risk Review',
+    ],
+  },
+];
+
+export const PATIENT_STORIES: PatientStory[] = [
+  {
+    id: 'story-1',
+    patientName: 'Srinivasamurthy K.',
+    ageCity: '64 yrs · Jayanagar, Bengaluru',
+    procedure: 'Transcatheter Aortic Valve Replacement (TAVR)',
+    department: 'Cardiac Sciences',
+    consultantName: 'Dr. Raghavendra Rao',
+    outcomeMetric: 'Discharged in 72 hours without open-heart sternotomy',
+    beforeSummary:
+      'Diagnosed with severe calcific aortic stenosis and COPD, making conventional open-heart surgery high-risk.',
+    outcomeQuote:
+      'I walked along the cardiac ward the morning after my valve procedure and returned home on day three breathing comfortably again.',
+  },
+  {
+    id: 'story-2',
+    patientName: 'Ananya Deshmukh',
+    ageCity: '38 yrs · Banjara Hills, Hyderabad',
+    procedure: 'Awake Functional Craniotomy',
+    department: 'Neurosciences',
+    consultantName: 'Dr. Arishta Sharma',
+    outcomeMetric: '100% speech and motor preservation post-resection',
+    beforeSummary:
+      'Presented with focal seizures caused by a low-grade tumour bordering the left-hemisphere speech cortex.',
+    outcomeQuote:
+      'The neuro team mapped every speech pathway while keeping me calm and pain-free. Six weeks later I resumed teaching full-time.',
+  },
+  {
+    id: 'story-3',
+    patientName: 'Venkatesh Iyer',
+    ageCity: '57 yrs · Besant Nagar, Chennai',
+    procedure: 'Robotic Bilateral Knee Arthroplasty',
+    department: 'Orthopaedics & Robotics',
+    consultantName: 'Dr. Vikram Menon',
+    outcomeMetric: 'Assisted standing within 18 hours of surgery',
+    beforeSummary:
+      'Eight years of severe bilateral osteoarthritis restricted mobility to fewer than 100 metres even with pain medication.',
+    outcomeQuote:
+      'Robotic alignment meant minimal post-op stiffness. Physiotherapy began the next morning and I climbed stairs independently by week three.',
+  },
+];
+
+export const HEALTH_ARTICLES: HealthArticle[] = [
+  {
+    id: 'golden-hour-stroke',
+    category: 'Neurosciences',
+    publishedDate: 'November 2026',
+    readTime: '4 min read',
+    title: 'Recognizing the 4.5-Hour Thrombolysis Window in Acute Ischaemic Stroke',
+    authorName: 'Dr. Arishta Sharma',
+    authorRole: 'Director — Neurology & Stroke Intervention',
+    excerpt:
+      'Every minute of untreated large-vessel stroke costs nearly two million neurons. Learn the FAST indicators and why direct imaging-ready stroke centres change recovery.',
+    content: [
+      'Acute ischaemic stroke remains one of the most time-sensitive medical emergencies. When a clot occludes a cerebral artery, brain tissue around the core infarct—the ischaemic penumbra—remains salvageable only if blood flow is restored rapidly.',
+      'Family members should immediately act on the FAST checklist: Facial drooping on one side, Arm weakness when raising both arms, Slurred or incoherent Speech, and Time to call emergency trauma services directly rather than waiting for symptoms to subside.',
+      'At Amrutha Super Speciality Hospital, an incoming Code Stroke alert clears CT angiography within 12 minutes of ambulance arrival, allowing intravenous thrombolysis within 4.5 hours or mechanical thrombectomy up to 24 hours in selected patients with salvageable tissue.',
+    ],
+  },
+  {
+    id: 'tavr-vs-savr',
+    category: 'Cardiac Sciences',
+    publishedDate: 'October 2026',
+    readTime: '5 min read',
+    title: 'When Is Catheter-Based TAVR Preferred Over Open Surgical Valve Replacement?',
+    authorName: 'Dr. Raghavendra Rao',
+    authorRole: 'Chairman — Interventional Cardiology',
+    excerpt:
+      'How multidisciplinary Heart Teams evaluate valve anatomy, frailty scores, and long-term durability when choosing between TAVR and surgical aortic valve replacement.',
+    content: [
+      'Severe aortic stenosis narrows the heart’s main outflow valve, forcing the left ventricle to pump harder and eventually triggering breathlessness, exertional chest pain, or fainting episodes.',
+      'Historically, open-chest surgical aortic valve replacement (SAVR) was the sole definitive therapy. Today, Transcatheter Aortic Valve Replacement (TAVR) enables our structural heart team to deploy a bioprosthetic valve via the femoral artery under conscious sedation.',
+      'While TAVR is firmly established for intermediate- and high-risk older adults, younger patients with bicuspid valves or concomitant coronary bypass needs often benefit from surgical options. Our Heart Team evaluates CT aortograms and echocardiograms collaboratively for each patient.',
+    ],
+  },
+  {
+    id: 'robotic-cancer-recovery',
+    category: 'Oncology',
+    publishedDate: 'October 2026',
+    readTime: '4 min read',
+    title: 'How Robotic Precision Shortens Recovery After Complex Gastrointestinal Cancer Surgery',
+    authorName: 'Dr. Sanjay Sharma',
+    authorRole: 'Chief of Surgical Oncology',
+    excerpt:
+      'Magnified 3D articulation inside narrow pelvic and thoracic spaces reduces blood loss and enables earlier transition to adjuvant oncology therapies.',
+    content: [
+      'Oncological cure requires complete tumour clearance with negative margins alongside thorough lymph node dissection. Achieving this inside confined anatomical regions such as the deep pelvis or mediastinum has traditionally required large incisions.',
+      'Using the Da Vinci Xi robotic platform, wristed micro-instruments filter physiological hand tremor and offer seven degrees of freedom under 10x stereoscopic magnification.',
+      'In clinical practice across colorectal and esophageal oncology, patients experience markedly lower post-operative pain, earlier return of bowel function, and shorter ICU stays—allowing timely initiation of post-surgical medical therapy when indicated.',
+    ],
+  },
+];
